@@ -1,12 +1,11 @@
 import type { NextConfig } from "next";
 
+// Static export: `npm run build` writes a plain static site to /out,
+// which any free static host can serve (Vercel, Netlify, Cloudflare Pages, GitHub Pages).
 const nextConfig: NextConfig = {
-  compilerOptions: {
-    baseUrl: ".",
-    paths: {
-      "@/lib/translations": ["lib/translations"],
-    },
-  },
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
